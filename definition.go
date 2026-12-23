@@ -10,7 +10,8 @@ import (
 //
 //	&Profile{Name: "Main Street Clinic", Address: "Main St 123", Phone: "+1 555 0100"}
 var ProfileModel = model.Definition{
-	Name: "organization_profile",
+	Name:       "organization_profile",
+	PublicKind: model.PublicOrganization,
 	// Every read is scoped to the tenant.
 	Indexes: []model.Index{{Fields: []string{"tenant_id"}}},
 	Allow:   model.Create | model.Read | model.Update,
@@ -22,12 +23,12 @@ var ProfileModel = model.Definition{
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true, ServerOnly: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
-		{Name: "name", Type: input.Text(), Label: "Name", Help: "As it is printed at the top of every document.", NotNull: true, Item: model.ItemLabel,
+		{Name: "name", Type: input.Text(), Label: "Name", Help: "As it is printed at the top of every document.", NotNull: true, Item: model.ItemLabel, PublicRole: model.PublicTitle,
 			Permitted: model.Permitted{Letters: true, Tilde: true, Numbers: true, Spaces: true, Extra: []rune{'.', ',', '-', '(', ')', '&', '\''}, Minimum: 2, Maximum: 100}},
-		{Name: "address", Type: input.Address(), Label: "Address", OmitEmpty: true, Item: model.ItemDescription},
-		{Name: "phone", Type: input.Phone(), Label: "Phone", OmitEmpty: true, Item: model.ItemDescription},
-		{Name: "email", Type: input.Email(), Label: "E-mail", OmitEmpty: true, Item: model.ItemDescription},
-		{Name: "website", Type: input.Text(), Label: "Website", OmitEmpty: true, Item: model.ItemDescription,
+		{Name: "address", Type: input.Address(), Label: "Address", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicAddress},
+		{Name: "phone", Type: input.Phone(), Label: "Phone", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicPhone},
+		{Name: "email", Type: input.Email(), Label: "E-mail", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicEmail},
+		{Name: "website", Type: input.Text(), Label: "Website", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicWebsite,
 			Permitted: model.Permitted{Letters: true, Numbers: true, Extra: []rune{'.', '-', '/', ':', '_'}, Minimum: 4, Maximum: 120}},
 		{Name: "updated_at", Type: model.NanoTime(), OmitEmpty: true, ServerOnly: true},
 	},
@@ -39,7 +40,8 @@ var ProfileModel = model.Definition{
 //
 //	&Logo{} with the picture as the body of the create operation
 var LogoModel = model.Definition{
-	Name: "organization_logo",
+	Name:       "organization_logo",
+	PublicKind: model.PublicOrganization,
 	// Every read is scoped to the tenant.
 	Indexes: []model.Index{{Fields: []string{"tenant_id"}}},
 	Allow:   model.Create | model.Read | model.Delete,
@@ -47,14 +49,14 @@ var LogoModel = model.Definition{
 	StaffAlsoDeletes: true,
 	Rules: model.Rules{
 		Create: model.AddMyBusinessRule,
-		Read:   model.HaveNoBusinessRule,
+		Read:   model.AddMyBusinessRule,
 		Delete: model.AddMyBusinessRule,
 	},
 	Fields: model.Fields{
 		{Name: "id", Type: model.Text(), DB: &model.FieldDB{PK: true}, OmitEmpty: true, ServerOnly: true},
 		{Name: "tenant_id", Type: model.Text(), NotNull: true, ServerOnly: true},
 		{Name: "profile_id", Type: model.Text(), Ref: &ProfileModel, DB: &model.FieldDB{RefColumn: "id"}, NotNull: true, ShownInParentForm: true},
-		{Name: "file", Type: input.ImageFile(1 << 20), Label: "Logo", Help: "PNG, JPEG or WebP up to 1 MB. A wide logo prints best.", Item: model.ItemLabel},
+		{Name: "file", Type: input.ImageFile(1 << 20), Label: "Logo", Help: "PNG, JPEG or WebP up to 1 MB. A wide logo prints best.", Item: model.ItemLabel, PublicRole: model.PublicImage},
 		{Name: "file_type", Type: model.Text(), ServerOnly: true},
 		{Name: "created_at", Type: model.NanoTime(), OmitEmpty: true, ServerOnly: true},
 	},

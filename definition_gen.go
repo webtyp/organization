@@ -5,6 +5,7 @@ package organization
 import (
 	"webtyp.com/crud"
 	"webtyp.com/model"
+	"webtyp.com/storage"
 	"webtyp.com/time"
 )
 
@@ -255,6 +256,9 @@ func (m *Module) MountOperations(reg crud.Registry) {
 		},
 		Delete: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*Logo).Delete(a, tx, m)
+		},
+		Search: func(a crud.CurrentUser, filter model.Model) ([]storage.Condition, error) {
+			return (&Logo{}).Search(a, filter.(*Logo), m)
 		},
 	})
 }

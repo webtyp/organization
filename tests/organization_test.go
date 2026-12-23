@@ -83,3 +83,50 @@ func TestNew_RefusesMissingDependencies(t *testing.T) {
 		t.Fatalf("empty tenant: %v", err)
 	}
 }
+
+// onePixelPNG is the smallest valid PNG: a logo the file field accepts.
+var onePixelPNG = []byte{
+	0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+	0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
+	0x89, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9c, 0x63, 0x00, 0x01, 0x00, 0x00,
+	0x05, 0x00, 0x01, 0x0d, 0x0a, 0x2d, 0xb4, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae,
+	0x42, 0x60, 0x82,
+}
+
+// The profile form lists the logos whose profile_id it sends: a read filtered by another profile finds none, and an
+// unfiltered read (the letterhead) still finds the tenant's logo.
+func TestLogo_ListedOnlyUnderItsProfile(t *testing.T) {
+	c := crud.LoopbackActingAs(nil, "u1", newModule(t, orm.New(mem.New()), "clinic-a", &counterIDs{}))
+	var profile organization.Profile
+	var err error
+	c.Call(op("organization_profile", model.Create), &crud.CreateArgs{Records: []model.Model{&organization.Profile{Name: "Main Street Clinic"}}}, &profile, func(e error) { err = e })
+	if err != nil {
+		t.Fatal(err)
+	}
+	logo := &organization.Logo{ProfileId: profile.Id}
+	c.(router.FileSender).SendFile(op(organization.LogoModel.Name, model.Create), logo, onePixelPNG, logo, func(e error) { err = e })
+	if err != nil {
+		t.Fatalf("upload logo: %v", err)
+	}
+	logosOf := func(profileID string) int {
+		var rows organization.LogoList
+		args := &crud.ReadArgs{Limit: 10}
+		if profileID != "" {
+			args.Filter = &organization.Logo{ProfileId: profileID}
+		}
+		c.Call(op(organization.LogoModel.Name, model.Read), args, &rows, func(e error) { err = e })
+		if err != nil {
+			t.Fatal(err)
+		}
+		return len(rows)
+	}
+	if n := logosOf(profile.Id); n != 1 {
+		t.Fatalf("its profile lists %d logos, want 1", n)
+	}
+	if n := logosOf("another-profile"); n != 0 {
+		t.Fatalf("another profile lists %d logos, want 0", n)
+	}
+	if n := logosOf(""); n != 1 {
+		t.Fatalf("an unfiltered read finds %d logos, want 1", n)
+	}
+}
