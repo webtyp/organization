@@ -3,20 +3,20 @@
 package organization
 
 import (
-	"webtyp.com/crud"
 	"webtyp.com/model"
+	"webtyp.com/crud"
 	"webtyp.com/storage"
 	"webtyp.com/time"
 )
 
 type Profile struct {
-	Id        string
-	TenantId  string
-	Name      string
-	Address   string
-	Phone     string
-	Email     string
-	Website   string
+	Id string
+	TenantId string
+	Name string
+	Address string
+	Phone string
+	Email string
+	Website string
 	UpdatedAt time.Nano
 }
 
@@ -24,68 +24,38 @@ func (m *Profile) ModelName() string { return "organization_profile" }
 
 func (m *Profile) Schema() []model.Field { return ProfileModel.Fields }
 
-func (m *Profile) Pointers() []any {
-	return []any{&m.Id, &m.TenantId, &m.Name, &m.Address, &m.Phone, &m.Email, &m.Website, (*int64)(&m.UpdatedAt)}
-}
+func (m *Profile) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.Name, &m.Address, &m.Phone, &m.Email, &m.Website, (*int64)(&m.UpdatedAt)} }
 
 func (m *Profile) IsNil() bool { return m == nil }
 
 func (m *Profile) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" {
-		w.String("id", m.Id)
-	}
+	if m.Id != "" { w.String("id", m.Id) }
 	w.String("tenant_id", m.TenantId)
 	w.String("name", m.Name)
-	if m.Address != "" {
-		w.String("address", m.Address)
-	}
-	if m.Phone != "" {
-		w.String("phone", m.Phone)
-	}
-	if m.Email != "" {
-		w.String("email", m.Email)
-	}
-	if m.Website != "" {
-		w.String("website", m.Website)
-	}
-	if m.UpdatedAt != 0 {
-		w.Int("updated_at", int64(m.UpdatedAt))
-	}
+	if m.Address != "" { w.String("address", m.Address) }
+	if m.Phone != "" { w.String("phone", m.Phone) }
+	if m.Email != "" { w.String("email", m.Email) }
+	if m.Website != "" { w.String("website", m.Website) }
+	if m.UpdatedAt != 0 { w.Int("updated_at", int64(m.UpdatedAt)) }
 }
 
 func (m *Profile) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok {
-		m.Id = v
-	}
-	if v, ok := r.String("tenant_id"); ok {
-		m.TenantId = v
-	}
-	if v, ok := r.String("name"); ok {
-		m.Name = v
-	}
-	if v, ok := r.String("address"); ok {
-		m.Address = v
-	}
-	if v, ok := r.String("phone"); ok {
-		m.Phone = v
-	}
-	if v, ok := r.String("email"); ok {
-		m.Email = v
-	}
-	if v, ok := r.String("website"); ok {
-		m.Website = v
-	}
-	if v, ok := r.Int("updated_at"); ok {
-		m.UpdatedAt = time.Nano(v)
-	}
+	if v, ok := r.String("id"); ok { m.Id = v }
+	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
+	if v, ok := r.String("name"); ok { m.Name = v }
+	if v, ok := r.String("address"); ok { m.Address = v }
+	if v, ok := r.String("phone"); ok { m.Phone = v }
+	if v, ok := r.String("email"); ok { m.Email = v }
+	if v, ok := r.String("website"); ok { m.Website = v }
+	if v, ok := r.Int("updated_at"); ok { m.UpdatedAt = time.Nano(v) }
 }
 
 type ProfileList []*Profile
 
-func (s *ProfileList) Len() int                         { return len(*s) }
-func (s *ProfileList) At(i int) model.Fielder           { return (*s)[i] }
-func (s *ProfileList) Append() model.Fielder            { v := &Profile{}; *s = append(*s, v); return v }
-func (s *ProfileList) IsNil() bool                      { return s == nil }
+func (s *ProfileList) Len() int             { return len(*s) }
+func (s *ProfileList) At(i int) model.Fielder { return (*s)[i] }
+func (s *ProfileList) Append() model.Fielder  { v := &Profile{}; *s = append(*s, v); return v }
+func (s *ProfileList) IsNil() bool          { return s == nil }
 func (s *ProfileList) EncodeFields(_ model.FieldWriter) {}
 func (s *ProfileList) DecodeFields(_ model.FieldReader) {}
 
@@ -95,6 +65,8 @@ func (m *Profile) Validate(action byte) error {
 
 func (*Profile) Allow() model.Action     { return ProfileModel.Allow }
 func (*ProfileList) Allow() model.Action { return ProfileModel.Allow }
+
+func (*Profile) OneRecordPerTenant() bool { return ProfileModel.OneRecordPerTenant }
 
 func (m *Profile) Item() model.Item {
 	return model.Item{ID: m.Id, Label: m.Name, Description: model.JoinItem(m.Address, m.Phone, m.Email, m.Website)}
@@ -109,31 +81,31 @@ func (*Profile) Children() []model.Child {
 func (*Profile) Indexes() []model.Index { return ProfileModel.Indexes }
 
 var Profile_ = struct {
-	Id        string
-	TenantId  string
-	Name      string
-	Address   string
-	Phone     string
-	Email     string
-	Website   string
+	Id string
+	TenantId string
+	Name string
+	Address string
+	Phone string
+	Email string
+	Website string
 	UpdatedAt string
 }{
-	Id:        "id",
-	TenantId:  "tenant_id",
-	Name:      "name",
-	Address:   "address",
-	Phone:     "phone",
-	Email:     "email",
-	Website:   "website",
+	Id: "id",
+	TenantId: "tenant_id",
+	Name: "name",
+	Address: "address",
+	Phone: "phone",
+	Email: "email",
+	Website: "website",
 	UpdatedAt: "updated_at",
 }
 
 type Logo struct {
-	Id        string
-	TenantId  string
+	Id string
+	TenantId string
 	ProfileId string
-	File      string
-	FileType  string
+	File string
+	FileType string
 	CreatedAt time.Nano
 }
 
@@ -141,52 +113,34 @@ func (m *Logo) ModelName() string { return "organization_logo" }
 
 func (m *Logo) Schema() []model.Field { return LogoModel.Fields }
 
-func (m *Logo) Pointers() []any {
-	return []any{&m.Id, &m.TenantId, &m.ProfileId, &m.File, &m.FileType, (*int64)(&m.CreatedAt)}
-}
+func (m *Logo) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.ProfileId, &m.File, &m.FileType, (*int64)(&m.CreatedAt)} }
 
 func (m *Logo) IsNil() bool { return m == nil }
 
 func (m *Logo) EncodeFields(w model.FieldWriter) {
-	if m.Id != "" {
-		w.String("id", m.Id)
-	}
+	if m.Id != "" { w.String("id", m.Id) }
 	w.String("tenant_id", m.TenantId)
 	w.String("profile_id", m.ProfileId)
 	w.String("file", m.File)
 	w.String("file_type", m.FileType)
-	if m.CreatedAt != 0 {
-		w.Int("created_at", int64(m.CreatedAt))
-	}
+	if m.CreatedAt != 0 { w.Int("created_at", int64(m.CreatedAt)) }
 }
 
 func (m *Logo) DecodeFields(r model.FieldReader) {
-	if v, ok := r.String("id"); ok {
-		m.Id = v
-	}
-	if v, ok := r.String("tenant_id"); ok {
-		m.TenantId = v
-	}
-	if v, ok := r.String("profile_id"); ok {
-		m.ProfileId = v
-	}
-	if v, ok := r.String("file"); ok {
-		m.File = v
-	}
-	if v, ok := r.String("file_type"); ok {
-		m.FileType = v
-	}
-	if v, ok := r.Int("created_at"); ok {
-		m.CreatedAt = time.Nano(v)
-	}
+	if v, ok := r.String("id"); ok { m.Id = v }
+	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
+	if v, ok := r.String("profile_id"); ok { m.ProfileId = v }
+	if v, ok := r.String("file"); ok { m.File = v }
+	if v, ok := r.String("file_type"); ok { m.FileType = v }
+	if v, ok := r.Int("created_at"); ok { m.CreatedAt = time.Nano(v) }
 }
 
 type LogoList []*Logo
 
-func (s *LogoList) Len() int                         { return len(*s) }
-func (s *LogoList) At(i int) model.Fielder           { return (*s)[i] }
-func (s *LogoList) Append() model.Fielder            { v := &Logo{}; *s = append(*s, v); return v }
-func (s *LogoList) IsNil() bool                      { return s == nil }
+func (s *LogoList) Len() int             { return len(*s) }
+func (s *LogoList) At(i int) model.Fielder { return (*s)[i] }
+func (s *LogoList) Append() model.Fielder  { v := &Logo{}; *s = append(*s, v); return v }
+func (s *LogoList) IsNil() bool          { return s == nil }
 func (s *LogoList) EncodeFields(_ model.FieldWriter) {}
 func (s *LogoList) DecodeFields(_ model.FieldReader) {}
 
@@ -204,18 +158,18 @@ func (m *Logo) Item() model.Item {
 func (*Logo) Indexes() []model.Index { return LogoModel.Indexes }
 
 var Logo_ = struct {
-	Id        string
-	TenantId  string
+	Id string
+	TenantId string
 	ProfileId string
-	File      string
-	FileType  string
+	File string
+	FileType string
 	CreatedAt string
 }{
-	Id:        "id",
-	TenantId:  "tenant_id",
+	Id: "id",
+	TenantId: "tenant_id",
 	ProfileId: "profile_id",
-	File:      "file",
-	FileType:  "file_type",
+	File: "file",
+	FileType: "file_type",
 	CreatedAt: "created_at",
 }
 
@@ -236,21 +190,18 @@ func (m *Module) Definition() model.ModuleDefinition { return Definition }
 // MountOperations offers every entity of the module: the actions its model allows, with crud's validation and the rules written in rule_*.go.
 func (m *Module) MountOperations(reg crud.Registry) {
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model:   &Profile{},
+		Model: &Profile{},
 		NewList: func() model.ModelSlice { return &ProfileList{} },
-		Store:   m.StoreProfile(),
-		Rules:   ProfileModel.Rules,
-		MFA:     ProfileModel.MFA,
-		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
-			return rec.(*Profile).Create(a, tx, m)
-		},
+		Store: m.StoreProfile(),
+		Rules: ProfileModel.Rules,
+		MFA: ProfileModel.MFA,
 	})
 	reg.AddStoredEntity(crud.StoredEntity{
-		Model:   &Logo{},
+		Model: &Logo{},
 		NewList: func() model.ModelSlice { return &LogoList{} },
-		Store:   m.StoreLogo(),
-		Rules:   LogoModel.Rules,
-		MFA:     LogoModel.MFA,
+		Store: m.StoreLogo(),
+		Rules: LogoModel.Rules,
+		MFA: LogoModel.MFA,
 		Create: func(a crud.CurrentUser, tx crud.Tx, rec model.Model) (crud.RuleAnswer, error) {
 			return rec.(*Logo).Create(a, tx, m)
 		},

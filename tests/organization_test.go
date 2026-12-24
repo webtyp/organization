@@ -50,8 +50,8 @@ func TestProfile_SecondRowIsRefused(t *testing.T) {
 		t.Fatalf("first row: %v", err)
 	}
 	err := createProfile(c, &organization.Profile{Name: "Another Clinic"})
-	if model.KindOf(err) != model.ErrorConflict || !strings.Contains(err.Error(), string(organization.ErrProfileExists)) {
-		t.Fatalf("second row error = %v, want ErrProfileExists", err)
+	if model.KindOf(err) != model.ErrorConflict || !strings.Contains(err.Error(), string(crud.ErrOneRecordOnly)) {
+		t.Fatalf("second row error = %v, want crud.ErrOneRecordOnly", err)
 	}
 }
 

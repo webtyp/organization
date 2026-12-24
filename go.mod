@@ -3,7 +3,7 @@ module webtyp.com/organization
 go 1.27.4
 
 require (
-	webtyp.com/crud v0.0.63
+	webtyp.com/crud v0.0.64
 	webtyp.com/ddl v0.0.69
 	webtyp.com/document v0.0.7
 	webtyp.com/fetch v0.1.36
@@ -12,13 +12,13 @@ require (
 	webtyp.com/image v0.1.40
 	webtyp.com/input v0.2.23
 	webtyp.com/lang v0.1.29
-	webtyp.com/model v0.2.38
+	webtyp.com/model v0.2.39
 	webtyp.com/orm v0.12.86
 	webtyp.com/router v0.5.31
 	webtyp.com/storage v0.2.17
 	webtyp.com/svg v0.3.56
 	webtyp.com/time v0.6.10
-	webtyp.com/view v0.6.143
+	webtyp.com/view v0.6.144
 )
 
 require (
@@ -26,7 +26,7 @@ require (
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.9 // indirect
-	webtyp.com/definitioncheck v0.0.20 // indirect
+	webtyp.com/definitioncheck v0.0.21 // indirect
 	webtyp.com/dom v0.13.47 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.24 // indirect

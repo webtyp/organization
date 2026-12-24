@@ -10,13 +10,14 @@ import (
 //
 //	&Profile{Name: "Main Street Clinic", Address: "Main St 123", Phone: "+1 555 0100"}
 var ProfileModel = model.Definition{
-	Name:       "organization_profile",
-	PublicKind: model.PublicOrganization,
+	Name:               "organization_profile",
+	PublicKind:         model.PublicOrganization,
+	OneRecordPerTenant: true, // its data are entered once, then edited in place
 	// Every read is scoped to the tenant.
 	Indexes: []model.Index{{Fields: []string{"tenant_id"}}},
 	Allow:   model.Create | model.Read | model.Update,
 	Rules: model.Rules{
-		Create: model.AddMyBusinessRule,
+		Create: model.HaveNoBusinessRule,
 		Read:   model.HaveNoBusinessRule,
 		Update: model.HaveNoBusinessRule,
 	},
@@ -72,9 +73,8 @@ var Definition = model.ModuleDefinition{
 
 // Domain errors.
 const (
-	ErrNoDB          model.Invalid  = "organization: database is required"
-	ErrNoIDs         model.Invalid  = "organization: id generator is required"
-	ErrNoTenant      model.Invalid  = "organization: tenant is required"
-	ErrProfileExists model.Conflict = "organization: its data are entered only once; edit them instead"
-	ErrLogoExists    model.Conflict = "organization: delete the current logo before adding another"
+	ErrNoDB       model.Invalid  = "organization: database is required"
+	ErrNoIDs      model.Invalid  = "organization: id generator is required"
+	ErrNoTenant   model.Invalid  = "organization: tenant is required"
+	ErrLogoExists model.Conflict = "organization: delete the current logo before adding another"
 )
