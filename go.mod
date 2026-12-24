@@ -3,22 +3,22 @@ module webtyp.com/organization
 go 1.27.4
 
 require (
-	webtyp.com/crud v0.0.62
+	webtyp.com/crud v0.0.63
 	webtyp.com/ddl v0.0.69
 	webtyp.com/document v0.0.7
 	webtyp.com/fetch v0.1.36
 	webtyp.com/files v0.0.4
-	webtyp.com/fmt v1.0.5
+	webtyp.com/fmt v1.0.6
 	webtyp.com/image v0.1.40
-	webtyp.com/input v0.2.20
+	webtyp.com/input v0.2.23
 	webtyp.com/lang v0.1.29
 	webtyp.com/model v0.2.38
-	webtyp.com/orm v0.12.85
+	webtyp.com/orm v0.12.86
 	webtyp.com/router v0.5.31
 	webtyp.com/storage v0.2.17
 	webtyp.com/svg v0.3.56
 	webtyp.com/time v0.6.10
-	webtyp.com/view v0.6.142
+	webtyp.com/view v0.6.143
 )
 
 require (
