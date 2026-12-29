@@ -12,6 +12,7 @@ import (
 var ProfileModel = model.Definition{
 	Name:               "organization_profile",
 	PublicKind:         model.PublicOrganization,
+	PublicTiming:       model.PublishedOnSave, // a phone or an address that changed is of no use to anyone while it waits
 	OneRecordPerTenant: true, // its data are entered once, then edited in place
 	// Every read is scoped to the tenant.
 	Indexes: []model.Index{{Fields: []string{"tenant_id"}}},
@@ -45,6 +46,7 @@ var ProfileModel = model.Definition{
 var LogoModel = model.Definition{
 	Name:       "organization_logo",
 	PublicKind: model.PublicOrganization,
+	PublicTiming: model.PublishedOnSave,
 	// Every read is scoped to the tenant.
 	Indexes: []model.Index{{Fields: []string{"tenant_id"}}},
 	Allow:   model.Create | model.Read | model.Delete,
