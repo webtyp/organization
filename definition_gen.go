@@ -14,6 +14,7 @@ type Profile struct {
 	TenantId string
 	Name string
 	Address string
+	City string
 	Phone string
 	Email string
 	Website string
@@ -24,7 +25,7 @@ func (m *Profile) ModelName() string { return "organization_profile" }
 
 func (m *Profile) Schema() []model.Field { return ProfileModel.Fields }
 
-func (m *Profile) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.Name, &m.Address, &m.Phone, &m.Email, &m.Website, (*int64)(&m.UpdatedAt)} }
+func (m *Profile) Pointers() []any { return []any{&m.Id, &m.TenantId, &m.Name, &m.Address, &m.City, &m.Phone, &m.Email, &m.Website, (*int64)(&m.UpdatedAt)} }
 
 func (m *Profile) IsNil() bool { return m == nil }
 
@@ -33,6 +34,7 @@ func (m *Profile) EncodeFields(w model.FieldWriter) {
 	w.String("tenant_id", m.TenantId)
 	w.String("name", m.Name)
 	if m.Address != "" { w.String("address", m.Address) }
+	if m.City != "" { w.String("city", m.City) }
 	if m.Phone != "" { w.String("phone", m.Phone) }
 	if m.Email != "" { w.String("email", m.Email) }
 	if m.Website != "" { w.String("website", m.Website) }
@@ -44,6 +46,7 @@ func (m *Profile) DecodeFields(r model.FieldReader) {
 	if v, ok := r.String("tenant_id"); ok { m.TenantId = v }
 	if v, ok := r.String("name"); ok { m.Name = v }
 	if v, ok := r.String("address"); ok { m.Address = v }
+	if v, ok := r.String("city"); ok { m.City = v }
 	if v, ok := r.String("phone"); ok { m.Phone = v }
 	if v, ok := r.String("email"); ok { m.Email = v }
 	if v, ok := r.String("website"); ok { m.Website = v }
@@ -69,7 +72,7 @@ func (*ProfileList) Allow() model.Action { return ProfileModel.Allow }
 func (*Profile) OneRecordPerTenant() bool { return ProfileModel.OneRecordPerTenant }
 
 func (m *Profile) Item() model.Item {
-	return model.Item{ID: m.Id, Label: m.Name, Description: model.JoinItem(m.Address, m.Phone, m.Email, m.Website)}
+	return model.Item{ID: m.Id, Label: m.Name, Description: model.JoinItem(m.Address, m.City, m.Phone, m.Email, m.Website)}
 }
 
 func (*Profile) Children() []model.Child {
@@ -85,6 +88,7 @@ var Profile_ = struct {
 	TenantId string
 	Name string
 	Address string
+	City string
 	Phone string
 	Email string
 	Website string
@@ -94,6 +98,7 @@ var Profile_ = struct {
 	TenantId: "tenant_id",
 	Name: "name",
 	Address: "address",
+	City: "city",
 	Phone: "phone",
 	Email: "email",
 	Website: "website",

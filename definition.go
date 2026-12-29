@@ -27,6 +27,8 @@ var ProfileModel = model.Definition{
 		{Name: "name", Type: input.Text(), Label: "Name", Help: "As it is printed at the top of every document.", NotNull: true, Item: model.ItemLabel, PublicRole: model.PublicTitle,
 			Permitted: model.Permitted{Letters: true, Tilde: true, Numbers: true, Spaces: true, Extra: []rune{'.', ',', '-', '(', ')', '&', '\''}, Minimum: 2, Maximum: 100}},
 		{Name: "address", Type: input.Address(), Label: "Address", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicAddress},
+		{Name: "city", Type: input.Text(), Label: "City", Help: "City or town of the address. The public website says it in its title, so people who search the service and the city find it.", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicCity,
+			Permitted: model.Permitted{Letters: true, Tilde: true, Spaces: true, Extra: []rune{'.', '-', '\''}, Minimum: 2, Maximum: 60}},
 		{Name: "phone", Type: input.Phone(), Label: "Phone", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicPhone},
 		{Name: "email", Type: input.Email(), Label: "E-mail", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicEmail},
 		{Name: "website", Type: input.Text(), Label: "Website", OmitEmpty: true, Item: model.ItemDescription, PublicRole: model.PublicWebsite,
