@@ -9,7 +9,7 @@ require (
 	webtyp.com/fetch v0.1.36
 	webtyp.com/files v0.0.4
 	webtyp.com/fmt v1.0.6
-	webtyp.com/image v0.1.45
+	webtyp.com/image v0.1.46
 	webtyp.com/input v0.2.27
 	webtyp.com/lang v0.1.31
 	webtyp.com/model v0.3.2
