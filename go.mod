@@ -9,7 +9,7 @@ require (
 	webtyp.com/fetch v0.1.36
 	webtyp.com/files v0.0.4
 	webtyp.com/fmt v1.0.6
-	webtyp.com/image v0.1.41
+	webtyp.com/image v0.1.42
 	webtyp.com/input v0.2.25
 	webtyp.com/lang v0.1.30
 	webtyp.com/model v0.3.2
@@ -24,7 +24,7 @@ require (
 require (
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/context v0.0.23 // indirect
+	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.10 // indirect
 	webtyp.com/definitioncheck v0.0.22 // indirect
 	webtyp.com/dom v0.13.47 // indirect
