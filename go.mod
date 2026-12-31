@@ -16,7 +16,7 @@ require (
 	webtyp.com/orm v0.13.1
 	webtyp.com/router v0.5.33
 	webtyp.com/storage v0.3.0
-	webtyp.com/svg v0.3.56
+	webtyp.com/svg v0.3.57
 	webtyp.com/time v0.7.1
 	webtyp.com/view v0.7.4
 )
