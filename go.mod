@@ -9,16 +9,16 @@ require (
 	webtyp.com/fetch v0.1.36
 	webtyp.com/files v0.0.4
 	webtyp.com/fmt v1.0.6
-	webtyp.com/image v0.1.46
+	webtyp.com/image v0.1.47
 	webtyp.com/input v0.2.27
 	webtyp.com/lang v0.1.31
 	webtyp.com/model v0.3.2
 	webtyp.com/orm v0.13.3
 	webtyp.com/router v0.5.34
 	webtyp.com/storage v0.3.1
-	webtyp.com/svg v0.3.59
+	webtyp.com/svg v0.3.60
 	webtyp.com/time v0.7.2
-	webtyp.com/view v0.7.7
+	webtyp.com/view v0.7.8
 )
 
 require (
@@ -27,7 +27,7 @@ require (
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.11 // indirect
 	webtyp.com/definitioncheck v0.0.22 // indirect
-	webtyp.com/dom v0.13.50 // indirect
+	webtyp.com/dom v0.13.51 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/events v0.1.25 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
